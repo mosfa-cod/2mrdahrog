@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="تطبيق تعليمي لتعلم اللغة الإنجليزية - للمبتدئين والمتوسطين" />
+  <title>تعلّم الإنجليزية - LearnEnglish</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800;900&family=Cairo:wght@400;600;700;900&display=swap" rel="stylesheet">
+ 
+  <link rel="stylesheet" href="./css/themes.css" />
+<link rel="stylesheet" href="./css/styles.css" />
+
+</head>
+<body>
+  <div class="app-container">
+
+    <!-- Sidebar Overlay (Mobile) -->
+    <div class="sidebar-overlay" id="sidebarOverlay"></div>
+
+    <!-- Sidebar -->
+    <aside class="sidebar" id="sidebar">
+      <div class="sidebar-brand">
+        <div class="logo">🎓</div>
+        <div>
+          <h1>تعلّم الإنجليزية</h1>
+          <p>رحلتك تبدأ من هنا</p>
+        </div>
+      </div>
+
+      <nav>
+        <ul class="nav-list">
+          <li><button class="nav-item active" data-section="home">
+            <span class="icon">🏠</span>
+            <span>الصفحة الرئيسية</span>
+          </button></li>
+          <li><button class="nav-item" data-section="vocabulary">
+            <span class="icon">📚</span>
+            <span>المفردات</span>
+            <span class="badge" id="vocabBadge">0</span>
+          </button></li>
+          <li><button class="nav-item" data-section="grammar">
+            <span class="icon">📝</span>
+            <span>القواعد</span>
+          </button></li>
+          <li><button class="nav-item" data-section="conversation">
+            <span class="icon">💬</span>
+            <span>المحادثة</span>
+          </button></li>
+          <li><button class="nav-item" data-section="listening">
+            <span class="icon">🎧</span>
+            <span>الاستماع</span>
+          </button></li>
+          <li><button class="nav-item" data-section="quiz">
+            <span class="icon">🧠</span>
+            <span>الاختبارات</span>
+          </button></li>
+          <li><button class="nav-item" data-section="progress">
+            <span class="icon">🏆</span>
+            <span>تقدمي</span>
+          </button></li>
+        </ul>
+      </nav>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="main-content">
+
+      <!-- Top Bar -->
+      <div class="topbar">
+        <div style="display: flex; align-items: center; gap: 12px;">
+          <button class="menu-toggle" id="menuToggle" aria-label="القائمة">☰</button>
+          <div class="topbar-title">
+            <h2 id="pageTitle">أهلاً بك 👋</h2>
+            <p id="pageSubtitle">لنبدأ رحلة تعلّم الإنجليزية خطوة بخطوة</p>
+          </div>
+        </div>
+
+        <div class="topbar-actions">
+          <div class="points-pill">
+            <span class="icon">⭐</span>
+            <span id="totalPoints">0</span>
+            <span>نقطة</span>
+          </div>
+
+          <div class="theme-switcher">
+            <button class="theme-btn" id="themeBtn">
+              <span class="icon">🎨</span>
+              <span>الثيم</span>
+            </button>
+            <div class="theme-menu" id="themeMenu">
+              <h4>الألوان</h4>
+              <div class="theme-grid">
+                <button class="theme-option" data-theme="light-blue">
+                  <div class="theme-swatch" style="background: linear-gradient(135deg, #2563eb, #3b82f6);"></div>
+                  <span>أزرق فاتح</span>
+                </button>
+                <button class="theme-option" data-theme="light-green">
+                  <div class="theme-swatch" style="background: linear-gradient(135deg, #059669, #10b981);"></div>
+                  <span>أخضر فاتح</span>
+                </button>
+                <button class="theme-option" data-theme="light-purple">
+                  <div class="theme-swatch" style="background: linear-gradient(135deg, #7c3aed, #a855f7);"></div>
+                  <span>بنفسجي فاتح</span>
+                </button>
+                <button class="theme-option" data-theme="dark-blue">
+                  <div class="theme-swatch" style="background: linear-gradient(135deg, #0f172a, #3b82f6);"></div>
+                  <span>أزرق داكن</span>
+                </button>
+                <button class="theme-option" data-theme="dark-green">
+                  <div class="theme-swatch" style="background: linear-gradient(135deg, #0a1f17, #10b981);"></div>
+                  <span>أخضر داكن</span>
+                </button>
+                <button class="theme-option" data-theme="dark-purple">
+                  <div class="theme-swatch" style="background: linear-gradient(135deg, #1a0b2e, #a855f7);"></div>
+                  <span>بنفسجي داكن</span>
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ============================== -->
+      <!-- Home Section -->
+      <!-- ============================== -->
+      <section class="section active" id="section-home">
+        <div class="hero">
+          <div class="hero-content">
+            <p class="hero-greeting">مرحباً بك في تطبيقك التعليمي 🌟</p>
+            <h1 class="hero-title">تعلّم الإنجليزية<br>بطريقة ممتعة وسهلة</h1>
+            <p class="hero-subtitle">دروس قصيرة، تمارين تفاعلية، ومحادثات واقعية تنقلك من الصفر إلى الاحتراف.</p>
+            <button class="hero-cta" data-go="vocabulary">
+              <span>ابدأ التعلّم</span>
+              <span>←</span>
+            </button>
+
+            <div class="hero-stats">
+              <div class="hero-stat">
+                <div class="hero-stat-label">مستواك الحالي</div>
+                <div class="hero-stat-value" id="heroLevel">مبتدئ 🌱</div>
+              </div>
+              <div class="hero-stat">
+                <div class="hero-stat-label">نقاطك</div>
+                <div class="hero-stat-value" id="heroPoints">0 ⭐</div>
+              </div>
+              <div class="hero-stat">
+                <div class="hero-stat-label">الدرس الحالي</div>
+                <div class="hero-stat-value" id="heroStreak">0 🔥</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="tip-box">
+          <span class="tip-icon">💡</span>
+          <p id="dailyTip">خصص 15 دقيقة يوميًا للتعلم، الاستمرارية أهم من الكمية.</p>
+        </div>
+
+        <h3 style="font-size: 20px; font-weight: 800; margin-bottom: 4px;">أقسام التطبيق</h3>
+        <p style="color: var(--text-muted); margin-bottom: 16px;">اختر القسم الذي تريد البدء به — يمكنك التنقل بحرية دون الحاجة لإكمال ما قبله.</p>
+
+        <div class="cards-grid">
+          <div class="feature-card" data-go="vocabulary">
+            <div class="icon-wrap">📚</div>
+            <h3>المفردات</h3>
+            <p>تعلّم كلمات جديدة مع النطق الصحيح والترجمة، مصنّفة حسب الموضوعات.</p>
+            <span class="arrow">ابدأ ←</span>
+          </div>
+          <div class="feature-card" data-go="grammar">
+            <div class="icon-wrap">📝</div>
+            <h3>القواعد</h3>
+            <p>دروس مبسّطة للقواعد مع أمثلة وتمارين قصيرة لاختبار فهمك.</p>
+            <span class="arrow">ابدأ ←</span>
+          </div>
+          <div class="feature-card" data-go="conversation">
+            <div class="icon-wrap">💬</div>
+            <h3>المحادثة</h3>
+            <p>حوارات يومية في مواقف مختلفة: المطار، المطعم، المدرسة، العمل.</p>
+            <span class="arrow">ابدأ ←</span>
+          </div>
+          <div class="feature-card" data-go="listening">
+            <div class="icon-wrap">🎧</div>
+            <h3>الاستماع</h3>
+            <p>استمع إلى جمل إنجليزية وأجب عن الأسئلة لاختبار الفهم.</p>
+            <span class="arrow">ابدأ ←</span>
+          </div>
+          <div class="feature-card" data-go="quiz">
+            <div class="icon-wrap">🧠</div>
+            <h3>الاختبارات</h3>
+            <p>اختبر معلوماتك بأسئلة اختيار من متعدد، مع تصحيح فوري ودرجة نهائية.</p>
+            <span class="arrow">ابدأ ←</span>
+          </div>
+          <div class="feature-card" data-go="progress">
+            <div class="icon-wrap">🏆</div>
+            <h3>تقدمي</h3>
+            <p>تابع نقاطك، شاراتك، والمستوى الذي وصلت إليه.</p>
+            <span class="arrow">ابدأ ←</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============================== -->
+      <!-- Vocabulary Section -->
+      <!-- ============================== -->
+      <section class="section" id="section-vocabulary">
+        <div class="cat-tabs" id="vocabTabs"></div>
+        <div class="vocab-list" id="vocabList"></div>
+      </section>
+
+      <!-- ============================== -->
+      <!-- Grammar Section -->
+      <!-- ============================== -->
+      <section class="section" id="section-grammar">
+        <div class="grammar-list" id="grammarList"></div>
+      </section>
+
+      <!-- ============================== -->
+      <!-- Conversation Section -->
+      <!-- ============================== -->
+      <section class="section" id="section-conversation">
+        <div class="conv-list" id="convList"></div>
+      </section>
+
+      <!-- ============================== -->
+      <!-- Listening Section -->
+      <!-- ============================== -->
+      <section class="section" id="section-listening">
+        <div class="listening-card" id="listeningCard"></div>
+      </section>
+
+      <!-- ============================== -->
+      <!-- Quiz Section -->
+      <!-- ============================== -->
+      <section class="section" id="section-quiz">
+        <div id="quizContainer"></div>
+      </section>
+
+      <!-- ============================== -->
+      <!-- Progress Section -->
+      <!-- ============================== -->
+      <section class="section" id="section-progress">
+        <div class="progress-section">
+          <div class="progress-header">
+            <h3>📊 تقدّمك اليومي</h3>
+            <span id="progressPercent">0%</span>
+          </div>
+          <div class="progress-bar">
+            <div class="progress-fill" id="progressFill" style="width: 0%;"></div>
+          </div>
+          <p style="margin-top: 12px; color: var(--text-soft); font-size: 14px;" id="progressText">لم تبدأ بعد. لنبدأ رحلة التعلّم!</p>
+        </div>
+
+        <div class="badges-section">
+          <h3>🏅 شاراتك</h3>
+          <div class="badges-grid" id="badgesGrid"></div>
+        </div>
+
+        <div class="cards-grid" style="margin-top: 20px;">
+          <div class="feature-card">
+            <div class="icon-wrap">📚</div>
+            <h3>كلمات محفوظة</h3>
+            <p id="wordsLearnedCount" style="font-size: 32px; font-weight: 900; color: var(--primary); margin-top: 8px;">0</p>
+          </div>
+          <div class="feature-card">
+            <div class="icon-wrap">✅</div>
+            <h3>دروس مكتملة</h3>
+            <p id="lessonsCompletedCount" style="font-size: 32px; font-weight: 900; color: var(--primary); margin-top: 8px;">0</p>
+          </div>
+          <div class="feature-card">
+            <div class="icon-wrap">🎯</div>
+            <h3>اختبارات ناجحة</h3>
+            <p id="quizzesPassedCount" style="font-size: 32px; font-weight: 900; color: var(--primary); margin-top: 8px;">0</p>
+          </div>
+          <div class="feature-card">
+            <div class="icon-wrap">⭐</div>
+            <h3>إجمالي النقاط</h3>
+            <p id="totalPointsProgress" style="font-size: 32px; font-weight: 900; color: var(--primary); margin-top: 8px;">0</p>
+          </div>
+        </div>
+
+        <div style="margin-top: 20px; text-align: center;">
+          <button class="btn btn-secondary" id="resetProgress">
+            <span>🗑️</span>
+            <span>إعادة ضبط التقدّم</span>
+          </button>
+        </div>
+      </section>
+
+    </main>
+  </div>
+
+  <!-- Toast -->
+  <div class="toast" id="toast"></div>
+
+  <script src="js/data.js"></script>
+  <script src="js/app.js"></script>
+  
+
+</body>
+</html>
